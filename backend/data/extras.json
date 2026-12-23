@@ -1,0 +1,62 @@
+[
+  {
+    "id": "booster-seat",
+    "name": "Booster Seat",
+    "description": "For children roughly 4 to 12 years old.",
+    "price": 6,
+    "pricing": "per_day",
+    "category": "child_seats",
+    "category_label": "Child seats",
+    "exclusive_group": null,
+    "max_quantity": 3,
+    "image": "/img/booster_seat.jpg"
+  },
+  {
+    "id": "baby-seat",
+    "name": "Baby Car Seat",
+    "description": "Rear-facing seat for babies up to about 15 months.",
+    "price": 6,
+    "pricing": "per_day",
+    "category": "child_seats",
+    "category_label": "Child seats",
+    "exclusive_group": null,
+    "max_quantity": 3,
+    "image": "/img/baby_car_seat.jpg"
+  },
+  {
+    "id": "cdw-1500",
+    "name": "Collision Damage Waiver (EUR 1,500 excess)",
+    "description": "Refundable EUR 1,500 deposit taken at vehicle delivery.",
+    "price": 10,
+    "pricing": "per_day",
+    "category": "protection",
+    "category_label": "Damage protection",
+    "exclusive_group": "damage_waiver",
+    "max_quantity": 1,
+    "image": null
+  },
+  {
+    "id": "cdw-1000",
+    "name": "Collision Damage Waiver (EUR 1,000 excess)",
+    "description": "Refundable EUR 1,000 deposit taken at vehicle delivery.",
+    "price": 20,
+    "pricing": "per_day",
+    "category": "protection",
+    "category_label": "Damage protection",
+    "exclusive_group": "damage_waiver",
+    "max_quantity": 1,
+    "image": null
+  },
+  {
+    "id": "cdw-full",
+    "name": "Full Collision Damage Waiver",
+    "description": "No excess: you are covered for any damage to the vehicle.",
+    "price": 40,
+    "pricing": "per_day",
+    "category": "protection",
+    "category_label": "Damage protection",
+    "exclusive_group": "damage_waiver",
+    "max_quantity": 1,
+    "image": null
+  }
+]

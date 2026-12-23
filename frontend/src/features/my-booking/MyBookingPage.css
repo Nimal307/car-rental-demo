@@ -1,0 +1,36 @@
+.my-booking {
+  max-width: 860px;
+}
+
+.lookup-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.lookup-ref {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: 0.05em;
+}
+
+.cancel-panel {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+.cancel-panel p {
+  margin: 0;
+}
+
+.cancel-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .lookup-form {
+    grid-template-columns: 1fr;
+  }
+}

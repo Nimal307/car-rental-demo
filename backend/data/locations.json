@@ -1,0 +1,10 @@
+[
+  { "id": "sez-airport", "name": "Seychelles International Airport", "type": "airport" },
+  { "id": "cat-coco-jetty", "name": "Cat Coco Jetty", "type": "jetty" },
+  { "id": "new-port-jetty", "name": "New Port Jetty (Cruise Ships)", "type": "jetty" },
+  { "id": "labriz-jetty", "name": "Labriz Silhouette Jetty", "type": "jetty" },
+  { "id": "zil-air-base", "name": "Zil Air Base", "type": "airport" },
+  { "id": "idc-aviation", "name": "IDC Aviation", "type": "airport" },
+  { "id": "eden-blue-hotel", "name": "Eden Blue Hotel", "type": "hotel" },
+  { "id": "victoria", "name": "Victoria", "type": "town" }
+]

@@ -1,0 +1,30 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.field-optional {
+  margin-left: 6px;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--color-danger);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--color-muted);
+}

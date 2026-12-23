@@ -1,0 +1,54 @@
+.trip {
+  display: grid;
+  gap: 14px;
+  position: relative;
+}
+
+/* vertical line between the two dots */
+.trip::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 30px;
+  width: 2px;
+  background: var(--color-gold-light);
+}
+
+.trip-leg {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.trip-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 50%;
+  border: 3px solid var(--color-gold);
+  background: var(--color-surface);
+}
+.trip-dot-end {
+  background: var(--color-gold);
+}
+
+.trip-kind {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.trip-leg strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.trip-when {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}

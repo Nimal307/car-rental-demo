@@ -1,0 +1,76 @@
+.steps {
+  display: flex;
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  counter-reset: step;
+}
+
+.step {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  font-size: 0.92rem;
+}
+
+/* connector line */
+.step:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin: 0 12px;
+  background: var(--color-border);
+}
+.step-done:not(:last-child)::after {
+  background: var(--color-gold);
+}
+
+.step-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.88rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.step-label {
+  white-space: nowrap;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.step-done .step-dot {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #fff;
+}
+.step-done .step-label {
+  color: var(--color-gold-dark);
+}
+
+.step-current .step-dot {
+  border-color: var(--color-gold);
+  color: var(--color-gold-dark);
+  box-shadow: 0 0 0 4px rgba(156, 114, 0, 0.15);
+}
+.step-current .step-label {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .step-label {
+    display: none;
+  }
+  .step-current .step-label {
+    display: inline;
+  }
+}

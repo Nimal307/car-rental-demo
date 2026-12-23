@@ -1,0 +1,32 @@
+# Render Blueprint: the FastAPI backend (backend/Dockerfile) as a free web service.
+# Render > New > Blueprint > pick this repository. See DEPLOYMENT.md.
+
+services:
+  - type: web
+    name: spring-car-hire-api
+    runtime: docker
+    plan: free
+    region: frankfurt # keep it in the same region as the Neon database (AWS eu-central-1)
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    # Cheap check that never touches the database (lets Neon sleep when idle).
+    healthCheckPath: /api/health/live
+    # Deploy only after the GitHub "CI" checks pass, and only when backend/ changed.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      # Neon connection string (direct, not "-pooler"). Render asks for it when the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      # Random secret generated once by Render; signs admin login tokens.
+      - key: JWT_SECRET
+        generateValue: true
+      # The browser only talks to Netlify, which proxies /api here: no cross-origin calls.
+      - key: CORS_ORIGINS
+        value: "[]"
+      - key: LOG_LEVEL
+        value: INFO

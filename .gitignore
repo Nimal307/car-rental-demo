@@ -1,0 +1,25 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+# Leftovers from the old JSON storage (everything is in Postgres now; may hold real
+# customer details and password hashes). Only locations.json and extras.json are seed files.
+backend/data/*.tmp
+backend/data/admins.json
+backend/data/bookings.json
+backend/data/customers.json
+backend/data/uploads/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json

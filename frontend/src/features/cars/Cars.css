@@ -1,0 +1,29 @@
+.cars-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+}
+.cars-toolbar .input {
+  width: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cars-grid-wide {
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+}
