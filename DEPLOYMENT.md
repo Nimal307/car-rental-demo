@@ -24,9 +24,9 @@ Browser ──► Netlify  (React site + /api proxy)  ──►  Render  (FastAP
 | Step | Status | Details |
 |---|---|---|
 | 1. GitHub | Done | https://github.com/Nimal307/car-rental-demo (branch `main`) |
-| 2. Neon | Done except the admin account | Project `car-rental-demo` (`red-sun-20732923`), branch `production`, Frankfurt. Tables created (migration `f9ecfa3e713e`). **Still to do:** step 2.3 (first admin account) |
-| 3. Render | Not started | |
-| 4. Netlify | Not started | |
+| 2. Neon | Done | Project `car-rental-demo` (`red-sun-20732923`), branch `production`, Frankfurt. Tables created (migration `f9ecfa3e713e`). First admin account `nimal` (super_admin) created |
+| 3. Render | Done | Blueprint `car-rental-api`, service `spring-car-hire-api` (Free, Frankfurt): https://spring-car-hire-api.onrender.com. `/api/health` shows `"database":"ok"`, `/docs` is hidden (404) |
+| 4. Netlify | Done | https://democarhireapp.netlify.app, env var `API_ORIGIN=https://spring-car-hire-api.onrender.com`. Pages, deep links and the `/api` proxy checked |
 | 5. Uptime monitor | Not started | |
 | 6. Live checks | Not started | |
 
@@ -80,7 +80,7 @@ Why those files were deleted: `neon.ts` declares *Neon's own* extra services (Ne
 - Other variables in `.env.local` (`NEON_BRANCH*`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AI_GATEWAY_*`) are not used by this app.
 - To refresh `.env.local` (for example after resetting the password in the Neon console): `neon env pull`.
 
-### 2.3 Create the first admin account (to do)
+### 2.3 Create the first admin account (done: `nimal`)
 
 The tables are already created. Create your staff login in the live database. In your own terminal (it asks you to type a password), from the `backend` folder:
 ```powershell
