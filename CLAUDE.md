@@ -18,6 +18,7 @@ Netlify (frontend) → Render (backend Docker, `render.yaml`) → Neon (Postgres
 - The browser only calls the Netlify domain: `frontend/scripts/netlify-redirects.mjs` writes `dist/_redirects` at build time, proxying `/api/*` to `API_ORIGIN` (a Netlify env var). Don't hard-code the Render URL anywhere.
 - Render sets `ENVIRONMENT=production`: the app refuses the dev JWT secret and hides `/docs`. Live settings are Render env vars, not `.env`.
 - Render's health check and the uptime monitor use `/api/health/live`, which must never touch the database (so Neon can sleep). `/api/health` checks the database.
+- Neon project `red-sun-20732923` is linked with the Neon CLI (`.neon`, ignored). `neon env pull` writes its connection strings to the root `.env.local` (ignored, not read by the backend). The app uses `DATABASE_URL_UNPOOLED` (direct). There is no `neon.ts` on purpose: only Neon Postgres is used.
 - `.github/workflows/ci.yml` runs the tests, `alembic check` and the build. Render deploys only when it passes.
 
 ## Architecture

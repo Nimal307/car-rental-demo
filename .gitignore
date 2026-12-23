@@ -23,3 +23,5 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .claude/settings.local.json
+.neon
+node_modules/

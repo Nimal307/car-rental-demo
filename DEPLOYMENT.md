@@ -19,40 +19,96 @@ Browser ──► Netlify  (React site + /api proxy)  ──►  Render  (FastAP
 
 ---
 
-## 1. Put the code on GitHub
+## Progress
 
-1. Create an **empty private** repository on GitHub, for example `spring-car-hire`, without a README or .gitignore.
-2. From the project folder:
-   ```powershell
-   git init -b main
-   git add .
-   git status          # check: no .env, no backend/data/admins.json, bookings.json, customers.json
-   git commit -m "Spring Car Hire v2"
-   git remote add origin https://github.com/<your-account>/spring-car-hire.git
-   git push -u origin main
-   ```
-3. On GitHub, open **Actions**. The **CI** run should go green. Render waits for it before every deploy.
+| Step | Status | Details |
+|---|---|---|
+| 1. GitHub | Done | https://github.com/Nimal307/car-rental-demo (branch `main`) |
+| 2. Neon | Done except the admin account | Project `car-rental-demo` (`red-sun-20732923`), branch `production`, Frankfurt. Tables created (migration `f9ecfa3e713e`). **Still to do:** step 2.3 (first admin account) |
+| 3. Render | Not started | |
+| 4. Netlify | Not started | |
+| 5. Uptime monitor | Not started | |
+| 6. Live checks | Not started | |
+
+Update this table as you go.
+
+---
+
+## 1. Put the code on GitHub (done)
+
+The repository is https://github.com/Nimal307/car-rental-demo. Local `origin` points there, so updating it is just:
+```powershell
+git add .
+git commit -m "what changed"
+git push
+```
+Every push runs the **CI** workflow (GitHub → **Actions**). Render waits for it to be green before deploying.
+
+`.gitignore` keeps secrets out of the repository: `.env`, `.env.*` (including `.env.local`), `.neon` and `node_modules/`. Before a commit, `git status` must never list `backend/.env` or `.env.local`.
 
 ## 2. Neon (database)
 
-1. Go to https://neon.tech, then **New project**. Pick Postgres **17** and region **AWS Europe Central 1 (Frankfurt)**, the same region as Render.
-2. Open **Connect** and turn **Connection pooling off**. The host must *not* contain `-pooler`. Copy the string. It looks like
-   `postgresql://neondb_owner:****@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
-   - Why direct: the app keeps its own small connection pool (at most 10 connections), and migrations are safest on a direct connection.
-   - Keep this string private. It is the database password.
-3. Create the tables and the first staff account from your PC. This also confirms the string works:
-   ```powershell
-   cd backend
-   $env:DATABASE_URL = "postgresql://neondb_owner:****@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-   .\.venv\Scripts\python -m app.cli create-superadmin --username <your-username>
-   Remove-Item Env:DATABASE_URL     # back to the local database
-   ```
-   It prints the database it is using, runs the migrations, then asks for a password.
+### 2.1 What was set up (done)
+
+The project was linked with the Neon CLI, following https://neon.com/get-started/prompt.md:
+```powershell
+npm i -g neon@latest          # installs the `neon` command (v9.23 at the time)
+neon login                    # browser sign-in with your Neon account
+neon init -y --agent claude-code --org-id org-proud-truth-33811841 --project-id red-sun-20732923
+```
+`neon init` did the following:
+
+| Result | Where | In git? |
+|---|---|---|
+| Links this folder to the Neon project (org, project, branch `production`) | `.neon` | No (ignored) |
+| Neon connection strings and other Neon variables | `.env.local` (project root) | No (ignored by `.env.*`) |
+| Neon plugin for Claude Code (skills + Neon MCP server) | your user Claude config, not the repo | n/a |
+| `neon.ts`, root `package.json`, `package-lock.json`, `node_modules/` | project root | **Deleted afterwards** (see below) |
+
+Why those files were deleted: `neon.ts` declares *Neon's own* extra services (Neon Auth, Functions, Object Storage…) and is used only by `neon config` / `neon deploy`. This app uses Neon only as a plain PostgreSQL database. Login, file uploads and the API are all in the FastAPI backend. The root `package.json` existed only for `neon.ts`. The Neon CLI keeps working without them, because the project link is in `.neon`.
+
+### 2.2 The two connection strings in `.env.local`
+
+| Variable | Host contains `-pooler`? | Use it for |
+|---|---|---|
+| `DATABASE_URL_UNPOOLED` | No (direct) | **This app.** Render's `DATABASE_URL`, migrations, the CLI command below |
+| `DATABASE_URL` | Yes (pooled) | Not used by this app |
+
+- Why direct: the backend keeps its own small connection pool (at most 10 connections), and migrations are safest on a direct connection. `backend/app/core/config.py` changes the `postgresql://` prefix to `postgresql+psycopg://` by itself, so the string can be pasted as it is.
+- **`.env.local` is not read by the backend.** The backend reads `backend/.env`, which still points at the local Docker database. Your PC and the live site never share data. `.env.local` is only a safe place to copy the Neon string from.
+- Keep these strings private: each contains the database password. Never commit them or put them in the frontend.
+- Other variables in `.env.local` (`NEON_BRANCH*`, `NEON_FUNCTION_HOST_SUFFIX`, `NEON_AI_GATEWAY_*`) are not used by this app.
+- To refresh `.env.local` (for example after resetting the password in the Neon console): `neon env pull`.
+
+### 2.3 Create the first admin account (to do)
+
+The tables are already created. Create your staff login in the live database. In your own terminal (it asks you to type a password), from the `backend` folder:
+```powershell
+$env:DATABASE_URL = ((Get-Content ..\.env.local | Where-Object { $_ -match '^DATABASE_URL_UNPOOLED=' }) -split '=',2)[1].Trim().Trim('"')
+.\.venv\Scripts\python -m app.cli create-superadmin --username <your-username>
+Remove-Item Env:DATABASE_URL     # back to the local database
+```
+The first line copies the direct Neon string into this terminal session only, without showing it. Close the terminal or run the last line afterwards, or later commands would hit the live database.
+
+The same `$env:DATABASE_URL = ...` line works for any one-off job against the live database, for example `.\.venv\Scripts\alembic current` (shows the migration version). Normally you don't need it: Render runs the migrations by itself on every deploy.
+
+### 2.4 Useful Neon commands
+
+| Command | What it does |
+|---|---|
+| `neon me` | Shows which Neon account the CLI is signed in to |
+| `neon env pull` | Rewrites `.env.local` from the linked branch |
+| `neon branches list` | Lists the project's branches |
+| `neon login` | Signs in again if the CLI says you're signed out |
+
+Console: https://console.neon.tech/app/projects/red-sun-20732923/ (tables, SQL editor, usage, password reset).
+
+The Neon plugin's MCP server must be authorized once before Claude can use it: run `/mcp` in Claude Code and sign in to Neon. It isn't needed for anything in this guide.
 
 ## 3. Render (backend)
 
 1. Go to https://render.com and sign in with GitHub. Choose **New → Blueprint** and pick the repository. Render reads `render.yaml`.
-2. It asks for `DATABASE_URL`: paste the Neon string from step 2. It generates `JWT_SECRET` by itself.
+2. It asks for `DATABASE_URL`: paste the value of **`DATABASE_URL_UNPOOLED`** from `.env.local` (step 2.2), without quotes. It generates `JWT_SECRET` by itself.
 3. **Apply**. The first Docker build takes a few minutes.
 4. Open `https://<service>.onrender.com/api/health`. You should see `"database":"ok"`.
    Note the exact URL; it's needed twice below.
@@ -113,4 +169,6 @@ Use a free uptime monitor such as https://uptimerobot.com:
 | Render deploy fails at startup with `JWT_SECRET` | `JWT_SECRET` was removed from Render's environment: add a long random value |
 | `/api/health` says `database: unreachable` | Wrong `DATABASE_URL`, or the Neon project was deleted or suspended |
 | Render never deploys after a push | CI is red (see GitHub Actions), or the push didn't touch `backend/` |
-| Admin sign-in works locally but not live | The live site has its own database: create the account against Neon (step 2) |
+| Admin sign-in works locally but not live | The live site has its own database: create the account against Neon (step 2.3) |
+| `neon` says "Not signed in" | Run `neon login` and approve in the browser |
+| Neon compute suspended / quota error | Free-plan compute hours used up: check usage in the Neon console |
